@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguém Especial 🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind Config para customização de cores rosa/preto -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        romanticPink: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        romanticDark: {
+                            900: '#090507',
+                            800: '#120a0e',
+                            700: '#1c1016',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090507;
+            overflow-x: hidden;
+        }
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090507;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fb7185;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen flex flex-col justify-between relative selection:bg-pink-500 selection:text-black">
+
+    <!-- Fundo Estrelado e Partículas (Corações Flutuantes) -->
+    <div id="hearts-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Header Principal -->
+    <header class="w-full max-w-4xl mx-auto px-6 pt-10 text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-pink-950/30 border border-pink-500/20 px-4 py-2 rounded-full text-pink-300 text-sm mb-4 animate-pulse-slow">
+            <span class="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            Um detalhe simples pra você ✨
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-300 to-pink-500 drop-shadow-[0_2px_10px_rgba(251,113,133,0.3)]">
+            Oi, você... 🌸
+        </h1>
+        <p class="text-pink-400/80 mt-3 text-lg md:text-xl font-cursive">Fiz isso para te lembrar o quanto você é especial.</p>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="w-full max-w-3xl mx-auto px-6 py-8 relative z-10 flex-grow flex flex-col items-center justify-center">
+        
+        <!-- Bloco 1: A Carta Fechada (Interativa) -->
+        <div id="envelope-wrapper" class="w-full max-w-md transition-all duration-700 ease-in-out transform hover:scale-[1.02]">
+            <div id="envelope-box" onclick="openLetter()" class="cursor-pointer bg-romanticDark-800 border-2 border-dashed border-pink-500/40 hover:border-pink-500 rounded-2xl p-8 text-center shadow-[0_0_30px_rgba(251,113,133,0.05)] hover:shadow-[0_0_40px_rgba(251,113,133,0.15)] transition-all duration-500 relative overflow-hidden group">
+                <!-- Detalhes Rosas nos cantos -->
+                <div class="absolute -top-6 -left-6 w-12 h-12 bg-pink-500/10 rounded-full blur-xl group-hover:bg-pink-500/20 transition-all"></div>
+                <div class="absolute -bottom-6 -right-6 w-12 h-12 bg-pink-500/10 rounded-full blur-xl group-hover:bg-pink-500/20 transition-all"></div>
+                
+                <!-- Ícone de Envelope / Coração -->
+                <div class="w-20 h-20 mx-auto bg-pink-950/40 border border-pink-500/30 rounded-full flex items-center justify-center mb-6 shadow-inner relative">
+                    <span class="text-4xl animate-bounce">✉️</span>
+                    <span class="absolute -top-1 -right-1 text-xl animate-pulse">💖</span>
+                </div>
+                
+                <h3 class="text-2xl font-bold text-white mb-2 group-hover:text-pink-300 transition-colors">Você recebeu uma mensagem!</h3>
+                <p class="text-gray-400 text-sm mb-6">Clique para abrir e ver o que preparei com muito carinho.</p>
+                <button class="bg-pink-600 hover:bg-pink-500 text-black font-bold px-6 py-3 rounded-full transition-all duration-300 shadow-[0_4px_15px_rgba(244,63,94,0.4)] transform hover:translate-y-[-2px]">
+                    Abrir com carinho
+                </button>
+            </div>
+        </div>
+
+        <!-- Bloco 2: A Carta Aberta (Inicia oculta) -->
+        <div id="letter-content" class="hidden w-full bg-romanticDark-800 border border-pink-500/30 rounded-3xl p-6 md:p-10 shadow-[0_0_50px_rgba(251,113,133,0.1)] relative">
+            <!-- Botão de Voltar / Fechar -->
+            <button onclick="closeLetter()" class="absolute top-4 right-4 text-gray-500 hover:text-pink-400 transition-colors text-xl">✕</button>
+
+            <!-- Ícone superior -->
+            <div class="text-center mb-6">
+                <span class="inline-block p-3 bg-pink-950/30 border border-pink-500/20 rounded-full text-pink-400 text-2xl">💝</span>
+            </div>
+
+            <!-- Corpo do Texto -->
+            <div class="space-y-6 text-gray-300 leading-relaxed text-base md:text-lg">
+                <p class="font-semibold text-pink-300 text-xl">Para alguém muito especial,</p>
+                
+                <p>
+                    Queria muito encontrar uma forma diferente e carinhosa de te contar isso. Sabe, eu tenho um <strong class="text-pink-400 font-semibold">carinho absolutamente enorme</strong> por você, do tamanho que você nem imagina.
+                </p>
+
+                <p>
+                    Eu sei que, por enquanto, <strong class="text-pink-300">nós ainda estamos apenas conversando</strong> e não temos um relacionamento sério ou um namoro ainda. É claro que cada coisa tem o seu tempo e o importante é irmos curtindo o momento. Mas eu queria muito que você soubesse de uma coisa: <strong class="text-white">você está sempre presente nos meus pensamentos</strong>.
+                </p>
+
+                <p class="border-l-2 border-pink-500/40 pl-4 my-6 italic text-gray-400">
+                    Sempre que penso em algo legal ou vejo uma mensagem sua, meu dia ganha um brilho totalmente diferente.
+                </p>
+
+                <p>
+                    Este site é a minha forma de ser um pouquinho criativo e te dizer o quão <strong class="text-pink-400 font-semibold underline decoration-pink-500/50 decoration-2">única e especial</strong> você já se tornou para mim. É simples, mas é de coração.
+                </p>
+
+                <p class="font-cursive text-pink-300 text-3xl text-right mt-8 mr-2">- Com todo o meu carinho ✨</p>
+            </div>
+
+            <!-- Divisória fofa -->
+            <div class="my-8 border-t border-pink-500/10 flex justify-center">
+                <span class="bg-romanticDark-800 px-4 -mt-3 text-pink-500">💕 ✨ 💕</span>
+            </div>
+
+            <!-- Mini Seção Interativa dentro da Carta -->
+            <div class="text-center">
+                <p class="text-sm text-pink-400/80 mb-4 font-semibold">Como você se sente lendo isso?</p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button onclick="reaction('happy')" class="bg-pink-950/30 hover:bg-pink-900/50 border border-pink-500/20 px-4 py-2 rounded-full text-sm transition-all hover:scale-105 active:scale-95 text-pink-300 flex items-center gap-2">
+                        <span>🥰</span> Fiquei feliz em saber disso
+                    </button>
+                    <button onclick="reaction('shy')" class="bg-pink-950/30 hover:bg-pink-900/50 border border-pink-500/20 px-4 py-2 rounded-full text-sm transition-all hover:scale-105 active:scale-95 text-pink-300 flex items-center gap-2">
+                        <span>😳</span> Fiquei um pouquinho tímida
+                    </button>
+                    <button onclick="reaction('love')" class="bg-pink-950/30 hover:bg-pink-900/50 border border-pink-500/20 px-4 py-2 rounded-full text-sm transition-all hover:scale-105 active:scale-95 text-pink-300 flex items-center gap-2">
+                        <span>💗</span> Também adoro falar com você
+                    </button>
+                </div>
+                <!-- Box de Feedback Oculto -->
+                <div id="reaction-box" class="hidden mt-4 p-3 bg-pink-500/10 border border-pink-500/30 rounded-xl text-sm text-pink-300 transition-all duration-500">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de "Motivos" (Fofa e Descompromissada) -->
+        <section class="mt-12 w-full max-w-md text-center">
+            <h4 class="text-xs uppercase tracking-widest text-pink-500 font-bold mb-6">O que eu mais gosto na nossa rotina</h4>
+            <div class="grid grid-cols-1 gap-4 text-left">
+                <div class="bg-romanticDark-800/50 border border-pink-500/10 hover:border-pink-500/30 p-4 rounded-xl flex gap-3 transition-all">
+                    <span class="text-pink-400 text-lg">💭</span>
+                    <div>
+                        <h5 class="font-bold text-white text-sm">O papo leve</h5>
+                        <p class="text-xs text-gray-400">Adoro como as conversas fluem sem esforço nenhum entre a gente.</p>
+                    </div>
+                </div>
+                <div class="bg-romanticDark-800/50 border border-pink-500/10 hover:border-pink-500/30 p-4 rounded-xl flex gap-3 transition-all">
+                    <span class="text-pink-400 text-lg">✨</span>
+                    <div>
+                        <h5 class="font-bold text-white text-sm">Nossa conexão</h5>
+                        <p class="text-xs text-gray-400">O carinho recíproco que cresce de uma maneira super gostosa.</p>
+                    </div>
+                </div>
+                <div class="bg-romanticDark-800/50 border border-pink-500/10 hover:border-pink-500/30 p-4 rounded-xl flex gap-3 transition-all">
+                    <span class="text-pink-400 text-lg">🧸</span>
+                    <div>
+                        <h5 class="font-bold text-white text-sm">O carinho mútuo</h5>
+                        <p class="text-xs text-gray-400">Saber que, independente de tudo, temos um carinho lindo um pelo outro.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Botão Final Ajustado e Leve (Sem falar de namoro) -->
+        <section class="mt-16 text-center w-full max-w-sm">
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">Um pequeno combinado</p>
+            <div class="bg-romanticDark-800/60 p-6 rounded-2xl border border-pink-500/20">
+                <p class="text-white font-semibold text-sm mb-6">Promete que vamos continuar conversando e descobrindo coisas legais juntos?</p>
+                
+                <!-- Área de botões no mesmo nível e estável para celulares -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center min-h-[50px] relative" id="button-container">
+                    <button onclick="acceptPromise()" class="w-full sm:w-auto bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-500 hover:to-pink-400 text-black font-bold px-6 py-2.5 rounded-full text-sm transition-all duration-300 transform active:scale-95 shadow-lg shadow-pink-500/20 z-10">
+                        Prometo! 🥰
+                    </button>
+                    <!-- Botão de brincadeira que desliza de forma controlada sem quebrar a tela -->
+                    <button id="no-button" onmouseover="dodgeButton()" onclick="dodgeButton()" class="w-full sm:w-auto border border-pink-500/30 hover:border-pink-500 text-pink-400 font-semibold px-6 py-2.5 rounded-full text-sm transition-all duration-300 transform active:scale-95">
+                        Pensarei... 😜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal de Comemoração Final -->
+    <div id="promise-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-50 p-6">
+        <div class="bg-romanticDark-800 border-2 border-pink-500 rounded-3xl p-8 max-w-md text-center relative shadow-[0_0_55px_rgba(251,113,133,0.3)] animate-pulse-slow">
+            <div class="text-6xl mb-4">🎈 🎉 💕</div>
+            <h3 class="text-2xl font-bold text-white mb-4">Combinado então!</h3>
+            <p class="text-gray-300 mb-6">
+                Fico incrivelmente feliz em saber! Vamos continuar no nosso ritmo, conversando e compartilhando bons sorrisos. Ter você por perto é fantástico.
+            </p>
+            <p class="text-pink-400 font-cursive text-2xl mb-6">Obrigado por ser essa pessoa tão especial.</p>
+            <button onclick="closeModal()" class="bg-pink-600 hover:bg-pink-500 text-black font-bold px-6 py-3 rounded-full transition-all">
+                Fechar e Sorrir 😊
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-6 py-8 text-center text-xs text-gray-500 relative z-10">
+        <p>Feito de um jeito tímido, mas com muito carinho.</p>
+        <p class="mt-1 text-pink-500/50">Lembrando que cada momento conta.</p>
+    </footer>
+
+    <!-- Scripts de Interações Românticas -->
+    <script>
+        // Cria coraçõezinhos flutuantes pelo fundo
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            
+            // Emojis fofos alternados
+            const symbols = ['🌸', '💖', '✨', '💗', '🎀', '🧸'];
+            const randomSymbol = symbols[Math.floor(Math.random() * symbols.length)];
+            
+            heart.innerText = randomSymbol;
+            heart.classList.add('absolute', 'pointer-events-none', 'transition-all', 'duration-10000', 'ease-linear');
+            
+            // Posição inicial randômica na tela
+            const startX = Math.random() * 100;
+            const size = Math.random() * 15 + 10; // Tamanhos diferentes de 10px a 25px
+            
+            heart.style.left = startX + 'vw';
+            heart.style.bottom = '-50px';
+            heart.style.fontSize = size + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.15; // Opacidade randômica
+            
+            container.appendChild(heart);
+            
+            // Animação para subir flutuando e balançando de leve
+            let position = -50;
+            let sway = 0;
+            const swayLimit = Math.random() * 50 + 20;
+            const speed = Math.random() * 1.5 + 0.8;
+            
+            const interval = setInterval(() => {
+                position += speed;
+                sway += 0.05;
+                const swayOffset = Math.sin(sway) * swayLimit;
+                
+                heart.style.transform = `translateY(-${position}px) translateX(${swayOffset}px)`;
+                
+                // Se saiu do topo, remove do DOM
+                if (position > window.innerHeight + 100) {
+                    clearInterval(interval);
+                    heart.remove();
+                }
+            }, 16);
+        }
+
+        // Gera corações continuamente
+        setInterval(createHeart, 800);
+
+        // Funções para a Carta
+        function openLetter() {
+            const envelope = document.getElementById('envelope-wrapper');
+            const content = document.getElementById('letter-content');
+            
+            envelope.classList.add('scale-90', 'opacity-0');
+            setTimeout(() => {
+                envelope.classList.add('hidden');
+                content.classList.remove('hidden');
+                content.classList.add('animate-fade-in');
+            }, 400);
+
+            // Explode alguns corações extras para comemorar o clique
+            for(let i=0; i<15; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function closeLetter() {
+            const envelope = document.getElementById('envelope-wrapper');
+            const content = document.getElementById('letter-content');
+            
+            content.classList.add('opacity-0');
+            setTimeout(() => {
+                content.classList.add('hidden');
+                content.classList.remove('opacity-0');
+                envelope.classList.remove('hidden');
+                setTimeout(() => {
+                    envelope.classList.remove('scale-90', 'opacity-0');
+                }, 50);
+            }, 300);
+        }
+
+        // Reações dos botões rápidos dentro da carta
+        function reaction(type) {
+            const box = document.getElementById('reaction-box');
+            box.classList.remove('hidden');
+            
+            let message = "";
+            switch (type) {
+                case 'happy':
+                    message = "Fico absurdamente feliz com isso! 😊 Saber que te alegrei é o meu maior prêmio de hoje.";
+                    break;
+                case 'shy':
+                    message = "Imaginar você com vergonha é a coisa mais fofa possível! Não precisa ficar tímida, é tudo verdade. 🥰";
+                    break;
+                case 'love':
+                    message = "Sério? Que incrível ler isso de você! Falar contigo muda todo o rumo do meu dia para melhor. 💗";
+                    break;
+            }
+            
+            box.innerHTML = message;
+            box.style.transform = 'scale(1.03)';
+            setTimeout(() => {
+                box.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        // Endireitado: Nova lógica simples e limpa para desviar o botão sem bugar a tela ou quebrar layouts em celulares
+        let dodgeCount = 0;
+        function dodgeButton() {
+            const btn = document.getElementById('no-button');
+            dodgeCount++;
+            
+            // Nas primeiras tentativas ele foge dando um salto rápido para os lados
+            if (dodgeCount <= 4) {
+                const randomX = (Math.random() - 0.5) * 120; // limite curto horizontal
+                const randomY = (Math.random() - 0.5) * 60;  // limite curto vertical
+                btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            } else {
+                // Após tentar fugir um pouco ele desiste de forma fofa e se transforma em um botão aceitável
+                btn.style.transform = 'translate(0px, 0px)';
+                btn.innerText = "Tá bom, você venceu! 🥰";
+                btn.onclick = acceptPromise;
+            }
+        }
+
+        // Aceitar o convite para continuar conversando
+        function acceptPromise() {
+            const modal = document.getElementById('promise-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Reseta botão de negação caso queira interagir de novo
+            const btn = document.getElementById('no-button');
+            btn.style.transform = 'translate(0px, 0px)';
+            btn.innerText = "Pensarei... 😜";
+            dodgeCount = 0;
+            
+            // Cria uma cascata de corações extras de comemoração
+            for(let i=0; i<30; i++) {
+                setTimeout(createHeart, i * 150);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('promise-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
+
